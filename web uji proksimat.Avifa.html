@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Praktikum Analisis Proksimat - Avifa Fitria Aureliza</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-purple: #7c3aed;
+            --light-blue: #3b82f6;
+            --light-purple: #8b5cf6;
+            --gradient-main: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: var(--gradient-main);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulseGlow 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.8); }
+            100% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Header Styling */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .creator-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: bounceSoft 2s infinite alternate;
+        }
+
+        .creator-badge i {
+            color: var(--light-purple);
+        }
+
+        @keyframes bounceSoft {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        /* Hero Header */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 30px;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-btn {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-main);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Main Grid & Cards */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .card-title i {
+            color: var(--primary-purple);
+        }
+
+        /* Procedure List */
+        .procedure-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .procedure-steps li {
+            position: relative;
+            padding-left: 42px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .procedure-steps li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-main);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Forms & Inputs */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--light-purple);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        .unit {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        /* Action Buttons */
+        .calc-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Results Box */
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0e7ff 100%);
+            border-radius: 14px;
+            border: 1px solid #c7d2fe;
+            text-align: center;
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-label {
+            font-size: 0.88rem;
+            color: #4338ca;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 5px 0;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .formula-info {
+            font-size: 0.8rem;
+            color: #6366f1;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Animations */
+        .lab-animation {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            background: rgba(241, 245, 249, 0.6);
+            border-radius: 12px;
+        }
+
+        .lab-icon-anim {
+            font-size: 2.3rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: floatAnim 3s infinite ease-in-out;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer strong {
+            color: #c084fc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- Header Navbar -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-flask-vial"></i>
+                <span>LabProximate</span>
+            </div>
+            <div class="creator-badge">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span>Analis: <strong>Avifa Fitria Aureliza</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Simulasi Analisis Proksimat</h1>
+        <p>Laboratorium Digital Interaktif untuk Pengujian Parameter Pangan & Pakan. Pilih parameter di bawah untuk mempelajari prosedur kerja serta melakukan kalkulasi otomatis!</p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'air')">
+            <i class="fa-solid fa-droplet"></i> Kadar Air
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'abu')">
+            <i class="fa-solid fa-fire-burner"></i> Kadar Abu
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'protein')">
+            <i class="fa-solid fa-dna"></i> Kadar Protein
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'lemak')">
+            <i class="fa-solid fa-oil-can"></i> Kadar Lemak
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'serat')">
+            <i class="fa-solid fa-wheat-awn"></i> Kadar Serat
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'karbo')">
+            <i class="fa-solid fa-cubes-stacked"></i> Karbohidrat
+        </button>
+    </div>
+
+    <div class="main-container">
+
+        <!-- 1. KADAR AIR -->
+        <div id="tab-air" class="tab-content active">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Prosedur Uji Kadar Air (Oven)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-temperature-arrow-up lab-icon-anim"></i>
+                        <i class="fa-solid fa-box-tissue lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li>Keringkan cawan kosong dalam oven 105°C selama 1 jam, dinginkan dalam eksikator, timbang hingga konstan (W0).</li>
+                        <li>Timbang sampel halus sebanyak 2 gram di dalam cawan tersebut (W1).</li>
+                        <li>Masukkan cawan berisikan sampel ke dalam oven pada suhu (105 ± 2)°C selama 3–5 jam.</li>
+                        <li>Pindahkan cawan ke dalam eksikator selama 20–30 menit hingga dingin.</li>
+                        <li>Timbang cawan + sampel kering hingga diperoleh berat konstan (W2).</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Kadar Air
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Cawan Kosong Konstan (W0)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="air_w0" class="form-control" placeholder="Contoh: 15.2410" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Cawan + Sampel Awal (W1)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="air_w1" class="form-control" placeholder="Contoh: 17.2410" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Cawan + Sampel Kering (W2)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="air_w2" class="form-control" placeholder="Contoh: 16.9810" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKadarAir()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Kadar Air
+                    </button>
+
+                    <div id="res_air" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Kadar Air</div>
+                        <div id="val_air" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: [ (W1 - W2) / (W1 - W0) ] × 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. KADAR ABU -->
+        <div id="tab-abu" class="tab-content">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Prosedur Uji Kadar Abu (Tanur)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-fire lab-icon-anim"></i>
+                        <i class="fa-solid fa-square-full lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li>Pijarkan krus porselen kosong dalam tanur (550°C) selama 1 jam, dinginkan di eksikator, timbang (W0).</li>
+                        <li>Timbang sampel halus sebanyak 2–3 gram dalam krus tersebut (W1).</li>
+                        <li>Pengarangan: Panaskan sampel di atas bunsen/hotplate hingga asap hilang.</li>
+                        <li>Pengabuan: Masukkan ke dalam tanur (550–600°C) hingga menjadi abu putih/kelabu (± 4–6 jam).</li>
+                        <li>Dinginkan dalam eksikator dan timbang krus + abu sampai konstan (W2).</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Kadar Abu
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Krus Kosong (W0)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="abu_w0" class="form-control" placeholder="Contoh: 20.1500" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Krus + Sampel Awal (W1)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="abu_w1" class="form-control" placeholder="Contoh: 22.1500" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Krus + Abu Konstan (W2)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="abu_w2" class="form-control" placeholder="Contoh: 20.2700" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKadarAbu()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Kadar Abu
+                    </button>
+
+                    <div id="res_abu" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Kadar Abu</div>
+                        <div id="val_abu" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: [ (W2 - W0) / (W1 - W0) ] × 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. KADAR PROTEIN -->
+        <div id="tab-protein" class="tab-content">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Prosedur Protein (Kjeldahl)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-flask lab-icon-anim"></i>
+                        <i class="fa-solid fa-vial lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li><strong>Destruksi:</strong> Timbang sampel (± 0.5g), tambahkan tablet katalis + H2SO4 pekat. Panaskan hingga larutan menjadi jernih kehijauan.</li>
+                        <li><strong>Distilasi:</strong> Encerkan hasil destruksi dengan aquades & tambah NaOH 40%. Distilasi amoniak dan tampung dalam Asam Borat 2% + Indikator.</li>
+                        <li><strong>Titrasi:</strong> Titrasi larutan penampung dengan HCl standar (0.1 N) hingga warna berubah dari hijau menjadi merah muda/merah muda jambon.</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Protein
+                    </div>
+                    <div class="form-group">
+                        <label>Vol. HCl Titrasi Sampel (V_sampel)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="prot_v1" class="form-control" placeholder="Contoh: 12.5" step="any">
+                            <span class="unit">mL</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Vol. HCl Titrasi Blanko (V_blanko)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="prot_v0" class="form-control" placeholder="Contoh: 0.1" step="any">
+                            <span class="unit">mL</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Normalitas Standar HCl (N)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="prot_n" class="form-control" value="0.1000" step="any">
+                            <span class="unit">N</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Sampel (W)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="prot_w" class="form-control" placeholder="Contoh: 500" step="any">
+                            <span class="unit">mg</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Faktor Konversi Nitrogen (FK)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="prot_fk" class="form-control" value="6.25" step="any">
+                            <span class="unit">FK</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKadarProtein()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Kadar Protein
+                    </button>
+
+                    <div id="res_protein" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Kadar Protein</div>
+                        <div id="val_protein" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: [ (Vsampel - Vblanko) × N × 14.007 × FK / W(mg) ] × 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. KADAR LEMAK -->
+        <div id="tab-lemak" class="tab-content">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Prosedur Uji Lemak (Soxhlet)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-filter-circle-dollar lab-icon-anim"></i>
+                        <i class="fa-solid fa-bottle-droplet lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li>Keringkan labu lemak kosong dalam oven 105°C selama 1 jam, dinginkan & timbang (W0).</li>
+                        <li>Timbang 2 gram sampel kering dalam selongsong kertas saring (*Thimble*).</li>
+                        <li>Rangkai alat Soxhlet dan tuangkan pelarut lemak (n-Heksana / Petroleum Eter).</li>
+                        <li>Refluks ekstraksi selama 4–6 jam (minimal 16 kali sirkulasi).</li>
+                        <li>Suling sisa pelarut, keringkan labu lemak berisi ekstrak minyak dalam oven 105°C, dinginkan & timbang (W2).</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Kadar Lemak
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Labu Lemak Kosong (W0)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="lemak_w0" class="form-control" placeholder="Contoh: 45.3210" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Sampel Uji (W1)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="lemak_w1" class="form-control" placeholder="Contoh: 2.0000" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Labu + Ekstrak Lemak (W2)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="lemak_w2" class="form-control" placeholder="Contoh: 45.5410" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKadarLemak()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Kadar Lemak
+                    </button>
+
+                    <div id="res_lemak" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Kadar Lemak</div>
+                        <div id="val_lemak" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: [ (W2 - W0) / W1 ] × 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. KADAR SERAT -->
+        <div id="tab-serat" class="tab-content">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Prosedur Serat Kasar (Gravimetri)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-bong lab-icon-anim"></i>
+                        <i class="fa-solid fa-circle-radiation lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li>Ekstraksi sampel bebas lemak dengan H2SO4 0.255 N mendidih selama 30 menit. Saring.</li>
+                        <li>Cuci residu dengan air panas, lalu ekstraksi kembali dengan NaOH 0.313 N mendidih selama 30 menit.</li>
+                        <li>Saring menggunakan kertas saring / krus penyaring berpori.</li>
+                        <li>Cuci residu berturut-turut dengan air panas, H2SO4 encer, dan alkohol 95%.</li>
+                        <li>Keringkan pada suhu 105°C hingga konstan (W1), lalu abukan pada 550°C hingga menjadi abu (W2).</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Serat Kasar
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Sampel Awal (W)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="serat_w" class="form-control" placeholder="Contoh: 2.0000" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Kertas/Krus + Residu Kering 105°C (W1)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="serat_w1" class="form-control" placeholder="Contoh: 1.2540" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Kertas/Krus + Abu Residu 550°C (W2)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="serat_w2" class="form-control" placeholder="Contoh: 1.1540" step="any">
+                            <span class="unit">gram</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKadarSerat()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Serat Kasar
+                    </button>
+
+                    <div id="res_serat" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Serat Kasar</div>
+                        <div id="val_serat" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: [ (W1 - W2) / W ] × 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. KARBOHIDRAT -->
+        <div id="tab-karbo" class="tab-content">
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i> Karbohidrat (By Difference)
+                    </div>
+                    <div class="lab-animation">
+                        <i class="fa-solid fa-chart-pie lab-icon-anim"></i>
+                        <i class="fa-solid fa-scale-balanced lab-icon-anim" style="animation-delay: 0.5s;"></i>
+                    </div>
+                    <ol class="procedure-steps">
+                        <li>Penentuan karbohidrat kasar dilakukan dengan pendekatan *By Difference* (pengurangan).</li>
+                        <li>Pastikan kadar parameter proksimat lainnya sudah diketahui (% Air, % Abu, % Protein, % Lemak).</li>
+                        <li>Nilai karbohidrat dihitung dengan mengurangkan angka 100% dengan total akumulasi kelima komponen tersebut.</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i> Simulasi Kalkulator Karbohidrat
+                    </div>
+                    <div class="form-group">
+                        <label>Kadar Air (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="karbo_air" class="form-control" placeholder="Contoh: 12.00" step="any">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Kadar Abu (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="karbo_abu" class="form-control" placeholder="Contoh: 2.50" step="any">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Kadar Protein (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="karbo_prot" class="form-control" placeholder="Contoh: 10.20" step="any">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Kadar Lemak (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="karbo_lemak" class="form-control" placeholder="Contoh: 4.80" step="any">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="hitungkanKarbohidrat()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Karbohidrat
+                    </button>
+
+                    <div id="res_karbo" class="result-container">
+                        <div class="result-label">Hasil Perhitungan Karbohidrat</div>
+                        <div id="val_karbo" class="result-value">0.00 %</div>
+                        <div class="formula-info">Rumus: 100% - (% Air + % Abu + % Protein + % Lemak)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Aplikasi Simulasi Analisis Proksimat &copy; 2026. Didesain khusus oleh <strong>Avifa Fitria Aureliza</strong>.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function switchTab(evt, tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('tab-' + tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // 1. Hitung Kadar Air
+        function hitungkanKadarAir() {
+            let w0 = parseFloat(document.getElementById('air_w0').value);
+            let w1 = parseFloat(document.getElementById('air_w1').value);
+            let w2 = parseFloat(document.getElementById('air_w2').value);
+
+            if (isNaN(w0) || isNaN(w1) || isNaN(w2) || (w1 - w0) <= 0) {
+                alert("Mohon masukkan angka penimbangan yang valid!");
+                return;
+            }
+
+            let hasil = ((w1 - w2) / (w1 - w0)) * 100;
+            document.getElementById('val_air').innerText = hasil.toFixed(2) + " %";
+            document.getElementById('res_air').style.display = "block";
+        }
+
+        // 2. Hitung Kadar Abu
+        function hitungkanKadarAbu() {
+            let w0 = parseFloat(document.getElementById('abu_w0').value);
+            let w1 = parseFloat(document.getElementById('abu_w1').value);
+            let w2 = parseFloat(document.getElementById('abu_w2').value);
+
+            if (isNaN(w0) || isNaN(w1) || isNaN(w2) || (w1 - w0) <= 0) {
+                alert("Mohon masukkan angka penimbangan yang valid!");
+                return;
+            }
+
+            let hasil = ((w2 - w0) / (w1 - w0)) * 100;
+            document.getElementById('val_abu').innerText = hasil.toFixed(2) + " %";
+            document.getElementById('res_abu').style.display = "block";
+        }
+
+        // 3. Hitung Kadar Protein
+        function hitungkanKadarProtein() {
+            let v1 = parseFloat(document.getElementById('prot_v1').value);
+            let v0 = parseFloat(document.getElementById('prot_v0').value);
+            let n = parseFloat(document.getElementById('prot_n').value);
+            let w = parseFloat(document.getElementById('prot_w').value);
+            let fk = parseFloat(document.getElementById('prot_fk').value);
+
+            if (isNaN(v1) || isNaN(v0) || isNaN(n) || isNaN(w) || isNaN(fk) || w <= 0) {
+                alert("Mohon masukkan parameter titrasi & sampel yang valid!");
+                return;
+            }
+
+            let nitrogen = ((v1 - v0) * n * 14.007) / w;
+            let protein = nitrogen * fk * 100;
+
+            document.getElementById('val_protein').innerText = protein.toFixed(2) + " %";
+            document.getElementById('res_protein').style.display = "block";
+        }
+
+        // 4. Hitung Kadar Lemak
+        function hitungkanKadarLemak() {
+            let w0 = parseFloat(document.getElementById('lemak_w0').value);
+            let w1 = parseFloat(document.getElementById('lemak_w1').value);
+            let w2 = parseFloat(document.getElementById('lemak_w2').value);
+
+            if (isNaN(w0) || isNaN(w1) || isNaN(w2) || w1 <= 0) {
+                alert("Mohon masukkan angka penimbangan yang valid!");
+                return;
+            }
+
+            let hasil = ((w2 - w0) / w1) * 100;
+            document.getElementById('val_lemak').innerText = hasil.toFixed(2) + " %";
+            document.getElementById('res_lemak').style.display = "block";
+        }
+
+        // 5. Hitung Serat Kasar
+        function hitungkanKadarSerat() {
+            let w = parseFloat(document.getElementById('serat_w').value);
+            let w1 = parseFloat(document.getElementById('serat_w1').value);
+            let w2 = parseFloat(document.getElementById('serat_w2').value);
+
+            if (isNaN(w) || isNaN(w1) || isNaN(w2) || w <= 0) {
+                alert("Mohon masukkan angka penimbangan yang valid!");
+                return;
+            }
+
+            let hasil = ((w1 - w2) / w) * 100;
+            document.getElementById('val_serat').innerText = hasil.toFixed(2) + " %";
+            document.getElementById('res_serat').style.display = "block";
+        }
+
+        // 6. Hitung Karbohidrat
+        function hitungkanKarbohidrat() {
+            let air = parseFloat(document.getElementById('karbo_air').value) || 0;
+            let abu = parseFloat(document.getElementById('karbo_abu').value) || 0;
+            let prot = parseFloat(document.getElementById('karbo_prot').value) || 0;
+            let lemak = parseFloat(document.getElementById('karbo_lemak').value) || 0;
+
+            let total = air + abu + prot + lemak;
+            if (total > 100) {
+                alert("Jumlah total parameter melebihi 100%! Periksa kembali inputan.");
+                return;
+            }
+
+            let karbo = 100 - total;
+            document.getElementById('val_karbo').innerText = karbo.toFixed(2) + " %";
+            document.getElementById('res_karbo').style.display = "block";
+        }
+    </script>
+</body>
+</html>
